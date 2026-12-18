@@ -1,0 +1,11 @@
+=== Testes Externos (origem: ext / 203.0.113.50) ===
+Data: 2026-12-18T20:37:36+00:00
+
+[T6] OK - HTTP 200 em http://203.0.113.1/ via DNAT com pagina da dupla
+[T7] OK - SSH por chave em -p 2222 lsor@203.0.113.1 retornou 'bastion'
+[T8] Executando nmap -Pn -p- 203.0.113.1 (pode levar alguns segundos)...
+[T8] OK - Apenas as portas TCP 80 e 2222 estao abertas em 203.0.113.1
+[T9] OK - IP privado 10.10.1.80 inalcancavel a partir da Internet (ping: connect: Network is unreachable )
+
+Resumo externos: 4 OK, 0 FALHOU
+Nota T10: valide o log /var/log/nginx/lsor_access.log no container 'web' para confirmar origem 203.0.113.50.

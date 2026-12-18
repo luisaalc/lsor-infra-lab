@@ -1,0 +1,6 @@
+O site estático (`index.html` e `404.html`) e o server block (`lsor.conf`) do dispositivo `web`
+são embutidos diretamente na imagem Docker `luisaalc/lsor-web:1.0` via `COPY` no arquivo
+`imagens/lsor-web/Dockerfile` (conforme requisito R1).
+
+Esta pasta é mantida para aderir à estrutura do repositório (`gw/ web/ bastion/`) sem
+sobrescrever os arquivos embutidos na imagem publicada no Docker Hub.

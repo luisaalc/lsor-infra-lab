@@ -1,0 +1,10 @@
+=== Testes Internos (origem: admin / 10.10.2.10) ===
+Data: 2026-12-18T20:36:41+00:00
+
+[T1] OK - HTTP 200 em http://10.10.1.80/ com nomes dos dois integrantes
+[T2] OK - HTTP 200 com JSON valido: {"status":"ok","service":"lsor-web","server_name":"lsor.local","team":["Luisa Mary Alcantara da Silva","Erik Jhonata Victal da Silva"],"version":"1.0"}
+[T3] OK - HTTP 404 com pagina 404 personalizada de lsor.local
+[T4] OK - SSH por chave publica em lsor@10.10.1.22 retornou 'bastion' sem senha
+[T5] OK - Login sem chave publica recusado com 'Permission denied (publickey)'
+
+Resumo internos: 5 OK, 0 FALHOU

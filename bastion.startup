@@ -1,0 +1,59 @@
+#!/bin/bash
+set -euo pipefail
+
+# Interface eth0 -> dominio dmz
+ip addr flush dev eth0 || true
+ip addr add 10.10.1.22/24 dev eth0
+ip link set eth0 up
+ip route add default via 10.10.1.1
+
+# Cria o usuario da dupla (lsor) sem senha (somente chave publica)
+if ! id -u lsor >/dev/null 2>&1; then
+    useradd -m -s /bin/bash lsor
+fi
+passwd -l lsor >/dev/null 2>&1 || true
+
+mkdir -p /home/lsor/.ssh
+touch /home/lsor/.ssh/authorized_keys
+chmod 700 /home/lsor/.ssh
+chmod 600 /home/lsor/.ssh/authorized_keys
+chown -R lsor:lsor /home/lsor/.ssh
+
+# Garante permissoes corretas no drop-in de hardening
+if [ -f /etc/ssh/sshd_config.d/99-lsor-hardening.conf ]; then
+    chmod 644 /etc/ssh/sshd_config.d/99-lsor-hardening.conf
+fi
+
+# Sempre gera novas chaves de host no boot (remove as da imagem base)
+rm -f /etc/ssh/ssh_host_*
+ssh-keygen -A >/dev/null
+
+# Garante diretorio de runtime do sshd, valida e inicia o servico
+mkdir -p /run/sshd
+chmod 755 /run/sshd
+/usr/sbin/sshd -t
+/usr/sbin/sshd
+
+# Sincroniza em segundo plano as chaves publicas geradas por admin e ext em /shared
+sync_keys() {
+    mkdir -p /shared/ssh_pubkeys
+    local last_hash=""
+    while true; do
+        if compgen -G "/shared/ssh_pubkeys/*.pub" >/dev/null; then
+            local tmp_file="/home/lsor/.ssh/authorized_keys.tmp"
+            cat /shared/ssh_pubkeys/*.pub | sort -u > "$tmp_file"
+            local cur_hash
+            cur_hash="$(sha256sum "$tmp_file" | awk '{print $1}')"
+            if [ "$cur_hash" != "$last_hash" ]; then
+                mv "$tmp_file" /home/lsor/.ssh/authorized_keys
+                chmod 600 /home/lsor/.ssh/authorized_keys
+                chown lsor:lsor /home/lsor/.ssh/authorized_keys
+                last_hash="$cur_hash"
+            else
+                rm -f "$tmp_file"
+            fi
+        fi
+        sleep 1
+    done
+}
+sync_keys >/dev/null 2>&1 &

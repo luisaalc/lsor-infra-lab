@@ -1,0 +1,17 @@
+# Chaves SSH e arquivos temporarios gerados em tempo de execucao
+shared/
+*.key
+*.pem
+id_ed25519
+id_rsa
+known_hosts*
+
+# Arquivos de sistema / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+!evidencias/*.log
+!evidencias/*.txt
+!evidencias/*.pcap
+!evidencias/*.nmap

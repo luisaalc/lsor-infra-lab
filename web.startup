@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+
+# Interface eth0 -> dominio dmz
+ip addr flush dev eth0 || true
+ip addr add 10.10.1.80/24 dev eth0
+ip link set eth0 up
+ip route add default via 10.10.1.1
+
+# Garante diretorio e arquivos de log exclusivos do server block
+mkdir -p /var/log/nginx
+touch /var/log/nginx/lsor_access.log /var/log/nginx/lsor_error.log
+chown www-data:adm /var/log/nginx/lsor_access.log /var/log/nginx/lsor_error.log
+
+# Valida a configuracao embutida na imagem e inicia o NGINX
+nginx -t
+nginx

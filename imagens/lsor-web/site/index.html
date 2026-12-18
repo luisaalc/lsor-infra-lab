@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSOR · Portal Institucional (lsor.local)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .section {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .section h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    ul { list-style: none; }
+    li {
+      padding: 0.35rem 0;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    li:last-child { border-bottom: none; }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+    }
+    .links {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span> Serviço HTTP Online · DMZ Protegida</div>
+    <h1>Laboratório LSOR · <code>lsor.local</code></h1>
+    <p class="subtitle">Servidor NGINX publicado via NAT (DNAT) e firewall com política padrão DROP no Kathará.</p>
+
+    <section class="section">
+      <h2>Integrantes da Dupla</h2>
+      <ul>
+        <li><span>Luisa Mary Alcântara da Silva</span></li>
+        <li><span>Erik Jhonata Victal da Silva</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Arquitetura do Serviço</h2>
+      <div class="meta">
+        <div><strong>Host Interno:</strong> <code>10.10.1.80:80</code></div>
+        <div><strong>Acesso Público:</strong> <code>203.0.113.1:80</code></div>
+        <div><strong>SSH Bastion:</strong> <code>203.0.113.1:2222</code></div>
+        <div><strong>Endpoint JSON:</strong> <code>/api/status</code></div>
+      </div>
+    </section>
+
+    <p class="links">
+      Verificar status em JSON: <a href="/api/status">/api/status</a>
+    </p>
+  </main>
+</body>
+</html>

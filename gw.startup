@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+
+# Interface eth0 -> inet (IP publico simulado TEST-NET-3)
+ip addr flush dev eth0 || true
+ip addr add 203.0.113.1/24 dev eth0
+ip link set eth0 up
+
+# Interface eth1 -> dmz
+ip addr flush dev eth1 || true
+ip addr add 10.10.1.1/24 dev eth1
+ip link set eth1 up
+
+# Interface eth2 -> lan
+ip addr flush dev eth2 || true
+ip addr add 10.10.2.1/24 dev eth2
+ip link set eth2 up
+
+# Encaminhamento IPv4 ja ativado via gw[sysctl]="net.ipv4.ip_forward=1" no lab.conf
+# (dentro do container /proc/sys e somente leitura; apenas verificamos o valor)
+if [ "$(cat /proc/sys/net/ipv4/ip_forward)" != "1" ]; then
+    echo "AVISO: net.ipv4.ip_forward nao esta em 1 (verifique gw[sysctl] no lab.conf)" >&2
+fi
+
+# Aplica regras de NAT (DNAT/MASQUERADE) e firewall
+bash /etc/lsor/firewall.sh

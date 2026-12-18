@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+
+# Interface eth0 -> dominio inet (IP publico simulado TEST-NET-3)
+# Sem rota padrao e sem rota para 10.10.0.0/16 (simula a Internet real)
+ip addr flush dev eth0 || true
+ip addr add 203.0.113.50/24 dev eth0
+ip link set eth0 up
+
+# Gera par de chaves Ed25519 no boot e publica a chave publica em /shared
+mkdir -p /root/.ssh /shared/ssh_pubkeys
+chmod 700 /root/.ssh
+
+if [ ! -f /root/.ssh/id_ed25519 ]; then
+    ssh-keygen -q -t ed25519 -N "" -C "ext@inet" -f /root/.ssh/id_ed25519
+fi
+chmod 600 /root/.ssh/id_ed25519
+chmod 644 /root/.ssh/id_ed25519.pub
+
+cp /root/.ssh/id_ed25519.pub /shared/ssh_pubkeys/ext.pub.tmp
+mv /shared/ssh_pubkeys/ext.pub.tmp /shared/ssh_pubkeys/ext.pub
