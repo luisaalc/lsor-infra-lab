@@ -5,7 +5,7 @@ Laboratório reproduzível que publica um servidor HTTP (**NGINX**) e um servido
 ## Integrantes da Dupla
 
 - **Luisa Mary Alcântara da Silva** — `lmas7@aluno.ifal.edu.br`
-- **Erik Jhonata Victal da Silva**
+- **Erik Jhonata Victal da Silva** — `ejvs2@aluno.ifal.edu.br`
 
 ## Links Publicados
 
